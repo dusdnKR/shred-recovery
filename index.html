@@ -62,7 +62,7 @@ let value=document.getElementById('note'),wrap=document.createElement('div'),tit
 function select(k){selected=-1;render(groups[k],k,...comments[k])}
 ui.forEach((b,k)=>b.onclick=()=>select(+b.dataset.i));
 for(let [i,a,b] of parts)for(const [target,coords] of [['src',a],['map',b]]){
-let s=document.createElementNS('http://www.w3.org/2000/svg','polygon');s.setAttribute('points',coords);s.dataset.p=i;s.onclick=()=>{if(selected===i)return select(0);selected=i;render([i],-1,'Fragment '+i,'The same strip is marked in the input, index and estimated layout. Select it again to clear.')};document.getElementById(target).append(s);tags.push(s);if([12,47,26].includes(i))s.classList.add("p"+i)
+let s=document.createElementNS('http://www.w3.org/2000/svg','polygon');s.setAttribute('points',coords);s.dataset.p=i;s.onclick=()=>{if(selected===i)return select(4);selected=i;render([i],-1,'Fragment '+i,'The same strip is marked in the input, index and estimated layout. Select it again to clear.')};document.getElementById(target).append(s);tags.push(s);if([12,47,26].includes(i))s.classList.add("p"+i)
 }
 const coords=[
  {12:[30,25,38,31],47:[79,65,70,72],26:[29,41,35,46]},
@@ -70,7 +70,7 @@ const coords=[
  {12:[9,48,26,41],47:[10,16,30,28],26:[88,16,62,28]}
 ];
 const panels=coords.map((_,i)=>document.querySelector('.step'+i+' .photo'));
-function choose(n){if(selected===n)return select(0);selected=n;render([n],-1,'Fragment '+n,'Select the same number again to see all three traces.')}
+function choose(n){if(selected===n)return select(4);selected=n;render([n],-1,'Fragment '+n,'Select the same number again to see all three traces.')}
 function mark(ids){
  const rows=document.querySelector('.rows');
  rows.replaceChildren();
@@ -97,5 +97,5 @@ function mark(ids){
 }
 document.querySelectorAll('.pick').forEach(btn=>btn.onclick=()=>choose(+btn.dataset.piece));
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape')select(0)});select(0);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')select(4)});select(4);
 </script></html>

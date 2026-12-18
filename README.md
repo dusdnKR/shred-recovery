@@ -2,8 +2,6 @@
 
 # Shred Recovery
 
-One photo of scattered paper strips.
-
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-176A50?style=flat-square&logo=githubpages&logoColor=white)](https://dusdnkr.github.io/shred-recovery/)&nbsp;
 ![Model](https://img.shields.io/badge/Model-GPT--6.3%20Astra-006D60?style=flat-square)&nbsp;
 ![Reasoning effort](https://img.shields.io/badge/Effort-Ultra-365C73?style=flat-square)&nbsp;
